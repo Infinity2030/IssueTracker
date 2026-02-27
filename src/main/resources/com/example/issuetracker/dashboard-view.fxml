@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.issuetracker.controller.DashboardController"
+            prefWidth="900" prefHeight="600">
+
+    <top>
+        <VBox spacing="10" BorderPane.alignment="CENTER" style="-fx-padding: 12;">
+            <Label text="Issue / Maintenance Tracker"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+            <HBox spacing="10">
+                <TextField fx:id="searchField" promptText="Search title/description..." HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="statusFilter" promptText="Status" prefWidth="150"/>
+                <ComboBox fx:id="priorityFilter" promptText="Priority" prefWidth="150"/>
+                <Button text="Clear" onAction="#onClearFilters"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="8" prefWidth="700" prefHeight="500">
+            <TableView fx:id="ticketTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idCol" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="typeCol" text="Type" prefWidth="90"/>
+                    <TableColumn fx:id="titleCol" text="Title" prefWidth="320"/>
+                    <TableColumn fx:id="priorityCol" text="Priority" prefWidth="100"/>
+                    <TableColumn fx:id="statusCol" text="Status" prefWidth="130"/>
+                    <TableColumn fx:id="createdCol" text="Created" prefWidth="150"/>
+                </columns>
+            </TableView>
+
+            <Label text="Description / Details:" />
+
+            <TextArea fx:id="descriptionPreview"
+                      editable="false"
+                      wrapText="true"
+                      prefRowCount="4"/>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" style="-fx-padding: 12;">
+            <Button text="Add" onAction="#onAdd"/>
+            <Button text="Edit" onAction="#onEdit"/>
+            <Button text="Delete" onAction="#onDelete"/>
+            <Button text="Report" onAction="#onReport"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <VBox spacing="4" style="-fx-border-color: #bbb; -fx-padding: 8;">
+                <Label text="Summary" style="-fx-font-weight: bold;"/>
+                <Label fx:id="summaryOpenLabel" text="Open: 0"/>
+                <Label fx:id="summaryInProgressLabel" text="In Progress: 0"/>
+                <Label fx:id="summaryClosedLabel" text="Closed: 0"/>
+                <Label fx:id="summaryHighLabel" text="High Priority: 0"/>
+            </VBox>
+        </HBox>
+    </bottom>
+</BorderPane>

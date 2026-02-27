@@ -1,0 +1,6 @@
+1|Bug|example 1|testing to see how application handles validators|Low|In Progress|2026-01-30
+2|Bug|Testing search|based on description it should match to this.|Medium|Closed|2026-01-30
+3|Bug|testing delete and report|need diversity among bug severity and priority|High|Open|2026-01-30
+4|Bug|application overview|comfirmed application works to standard, visual tests taken to see affect no errors and basic validations |Low|Closed|2026-01-30
+5|Bug|for sample data testing|just providing a couple more tickets for you to be able to use |Medium|Open|2026-02-01
+7|Bug|video demo|gbc8ywgciubwjbf|Medium|Open|2026-02-01
